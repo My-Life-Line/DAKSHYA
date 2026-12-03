@@ -19,6 +19,10 @@ import {
 import "./App.css";
 
 function App() {
+  
+  const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+  
   const [darkMode, setDarkMode] = useState(false);
   const [currentPage, setCurrentPage] = useState("home");
   // Authentication states
@@ -507,7 +511,7 @@ setIsEvaluating(true);
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/interview/evaluate-answer",
+        `${API_BASE}/api/interview/evaluate-answer`,
         {
           method: "POST",
           headers: {
@@ -557,7 +561,7 @@ async function handleRegister(event) {
     setIsAuthLoading(true);
 
     const response = await fetch(
-      "http://localhost:5000/api/auth/register",
+      `${API_BASE}/api/auth/register`,
       {
         method: "POST",
         headers: {
@@ -598,7 +602,7 @@ async function handleLogin(event) {
     setIsAuthLoading(true);
 
     const response = await fetch(
-      "http://localhost:5000/api/auth/login",
+      `${API_BASE}/api/auth/login`,
       {
         method: "POST",
         headers: {
@@ -663,7 +667,7 @@ async function handleContinue(event) {
     formData.append("resume", resume);
 
     const resumeResponse = await fetch(
-      "http://localhost:5000/api/resume/parse",
+      `${API_BASE}/api/resume/parse`,
       {
         method: "POST",
         body: formData,
@@ -682,7 +686,7 @@ async function handleContinue(event) {
 
     // Step 3: Generate personalized questions using Gemini
     const questionResponse = await fetch(
-      "http://localhost:5000/api/interview/generate-questions",
+      `${API_BASE}/api/interview/generate-questions`,
       {
         method: "POST",
         headers: {
